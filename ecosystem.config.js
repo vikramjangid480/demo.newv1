@@ -2,12 +2,11 @@ module.exports = {
   apps: [
     {
       name: 'boganto-backend',
-      script: '/usr/bin/php',
-      args: ['-S', '0.0.0.0:8000', '-t', './backend'],
+      script: 'mock-backend.js',
       cwd: '/home/user/webapp',
-      interpreter: 'none',
       env: {
         PORT: 8000,
+        NODE_ENV: 'development'
       },
       log_file: './logs/backend.log',
       out_file: './logs/backend-out.log',

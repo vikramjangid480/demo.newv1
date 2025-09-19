@@ -1,11 +1,79 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Head from 'next/head'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import BlogCard from '../components/BlogCard'
 import { blogAPI } from '../utils/api'
+import { Loader2 } from 'lucide-react'
 
-const LatestArticlesPage = ({ latestBlogs }) => {
+const LatestArticlesPage = () => {
+  const [latestBlogs, setLatestBlogs] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    fetchLatestBlogs()
+  }, [])
+
+  const fetchLatestBlogs = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+      const response = await blogAPI.getBlogs({ sort: 'latest' })
+      setLatestBlogs(response.blogs || [])
+    } catch (err) {
+      setError('Failed to load latest articles. Please try again later.')
+      console.error('Error fetching latest blogs:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <>
+        <Head>
+          <title>Latest Articles - Boganto</title>
+        </Head>
+        <Header />
+        <main>
+          <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div className="text-center">
+              <Loader2 className="h-12 w-12 animate-spin text-primary-600 mx-auto mb-4" />
+              <p className="text-navy-600">Loading latest articles...</p>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (error) {
+    return (
+      <>
+        <Head>
+          <title>Latest Articles - Boganto</title>
+        </Head>
+        <Header />
+        <main>
+          <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-navy-800 mb-4">Something went wrong</h2>
+              <p className="text-navy-600 mb-6">{error}</p>
+              <button
+                onClick={fetchLatestBlogs}
+                className="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200"
+              >
+                Try Again
+              </button>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </>
+    )
+  }
   return (
     <>
       <Head>
@@ -56,12 +124,6 @@ const LatestArticlesPage = ({ latestBlogs }) => {
   )
 }
 
-export async function getServerSideProps() {
-  return {
-    props: {
-      latestBlogs: []
-    }
-  }
-}
+
 
 export default LatestArticlesPage

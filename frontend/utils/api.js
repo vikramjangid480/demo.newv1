@@ -2,7 +2,10 @@ import axios from 'axios'
 
 // API base URL - works with Next.js environment variables and rewrites
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 
-                     (typeof window !== 'undefined' ? '' : 'http://localhost:8000')
+                     (typeof window !== 'undefined' ? 
+                       (window.location.hostname.includes('.e2b.dev') ? 
+                         'https://8000-idkhdug2ubsxh6uluk208-6532622b.e2b.dev' : '') : 
+                       'http://localhost:8000')
 
 // Create axios instance
 const api = axios.create({

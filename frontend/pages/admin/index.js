@@ -26,8 +26,12 @@ const AdminLogin = () => {
     setError('')
 
     try {
-      await login(credentials.username, credentials.password)
-      router.push('/admin/panel')
+      const result = await login(credentials)
+      if (result.success) {
+        router.push('/admin/panel')
+      } else {
+        setError(result.message || 'Login failed')
+      }
     } catch (err) {
       if (err.response?.status === 400) {
         setError('Invalid username or password')

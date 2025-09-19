@@ -305,9 +305,12 @@ const HomePage = ({ initialData, banners }) => {
                         <div className="text-center mt-8">
                           <Link
                             href="/featured"
-                            className="inline-flex items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+                            className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:from-primary-600 hover:to-primary-700 active:scale-95 transform transition-all duration-300 ease-out"
                           >
-                            See More
+                            <span className="mr-2">See More Featured Articles</span>
+                            <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
                           </Link>
                         </div>
                       </section>
@@ -433,9 +436,12 @@ const HomePage = ({ initialData, banners }) => {
                             <div className="text-center mt-8">
                               <Link
                                 href="/latest"
-                                className="inline-flex items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+                                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-navy-600 to-navy-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:from-navy-700 hover:to-navy-800 active:scale-95 transform transition-all duration-300 ease-out"
                               >
-                                See More
+                                <span className="mr-2">See All Latest Articles</span>
+                                <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
                               </Link>
                             </div>
                           )}

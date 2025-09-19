@@ -1,5 +1,19 @@
 {
+  "name": "boganto-blog",
+  "version": "1.0.0",
+  "description": "Boganto Blog - Premium Bookstore Blog",
+  "scripts": {
+    "dev:backend": "node mock-backend.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "logs": "pm2 logs --nostream"
+  },
   "dependencies": {
-    "pm2": "^6.0.10"
+    "pm2": "^6.0.10",
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "express-session": "^1.18.0"
   }
 }
