@@ -222,9 +222,6 @@ const HomePage = ({ initialData, banners }) => {
                       <section className="relative">
                         {/* Section Header */}
                         <div className="text-center mb-12">
-                          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl shadow-lg mb-6">
-                            <TrendingUp className="h-8 w-8 text-white" />
-                          </div>
                           <h2 className="text-4xl font-bold text-navy-800 mb-4">
                             Featured Articles
                           </h2>
@@ -250,7 +247,7 @@ const HomePage = ({ initialData, banners }) => {
                                       e.target.src = 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
                                     }}
                                   />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
                                   
                                   {/* Category Badge */}
                                   {blog.category && (
@@ -304,20 +301,15 @@ const HomePage = ({ initialData, banners }) => {
                           ))}
                         </div>
                         
-                        {/* View More Button */}
-                        {featuredBlogs.length > INITIAL_DISPLAY_COUNT && (
-                          <div className="text-center">
-                            <Link
-                              href="/featured"
-                              className="group inline-flex items-center bg-gradient-to-r from-primary-500 to-primary-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-primary-600 hover:to-primary-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-                            >
-                              Explore All Featured Articles
-                              <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                              </svg>
-                            </Link>
-                          </div>
-                        )}
+                        {/* See More Button */}
+                        <div className="text-center mt-8">
+                          <Link
+                            href="/featured"
+                            className="inline-flex items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+                          >
+                            See More
+                          </Link>
+                        </div>
                       </section>
                     )}
 
@@ -325,11 +317,6 @@ const HomePage = ({ initialData, banners }) => {
                     <section className="relative">
                       {/* Section Header */}
                       <div className="text-center mb-12">
-                        <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-navy-700 to-navy-800 rounded-2xl shadow-lg mb-6">
-                          <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                        </div>
                         <h2 className="text-4xl font-bold text-navy-800 mb-4">
                           {search || selectedCategory || tag ? 'Articles' : 'Latest Articles'}
                         </h2>
@@ -397,12 +384,7 @@ const HomePage = ({ initialData, banners }) => {
                                     </div>
                                   )}
                                   
-                                  {/* Featured Indicator */}
-                                  {blog.is_featured && (
-                                    <div className="absolute top-3 right-3">
-                                      <div className="w-3 h-3 bg-primary-500 rounded-full shadow-lg animate-pulse"></div>
-                                    </div>
-                                  )}
+                                  {/* Featured Indicator - Removed */}
                                 </div>
 
                                 {/* Content */}
@@ -446,17 +428,14 @@ const HomePage = ({ initialData, banners }) => {
                             ))}
                           </div>
                           
-                          {/* View More Button */}
-                          {!search && !selectedCategory && !tag && latestBlogs.length > 6 && (
-                            <div className="text-center">
+                          {/* See More Button */}
+                          {!search && !selectedCategory && !tag && (
+                            <div className="text-center mt-8">
                               <Link
                                 href="/latest"
-                                className="group inline-flex items-center bg-navy-700 text-white px-8 py-4 rounded-xl font-semibold hover:bg-navy-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                                className="inline-flex items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
                               >
-                                View All Latest Articles
-                                <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                </svg>
+                                See More
                               </Link>
                             </div>
                           )}

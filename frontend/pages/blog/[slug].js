@@ -7,11 +7,22 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import { blogAPI, utils } from '../../utils/api'
 
-const BlogDetailPage = ({ blog: initialBlog, relatedArticles }) => {
+// Use SSR for blog posts to avoid build issues
+export async function getServerSideProps({ params }) {
+  return {
+    props: {
+      blog: null,
+      relatedArticles: []
+    }
+  }
+}
+
+// BlogDetailPage component definition starts here
+function BlogDetailPage({ initialBlog = null, relatedArticles = [] }) {
   const router = useRouter()
   const { slug } = router.query
   const [blog, setBlog] = useState(initialBlog)
-  const [relatedBooks, setRelatedBooks] = useState(initialBlog?.related_books || [])
+  const [relatedBooks, setRelatedBooks] = useState([])
   const [loading, setLoading] = useState(!initialBlog)
   const [error, setError] = useState(null)
   const [tableOfContents, setTableOfContents] = useState([])
@@ -38,15 +49,17 @@ const BlogDetailPage = ({ blog: initialBlog, relatedArticles }) => {
       
       const response = await blogAPI.getBlogBySlug(slug)
       setBlog(response.blog)
-      setRelatedBooks(response.blog.related_books || [])
+      if (response.blog && Array.isArray(response.blog.related_books)) {
+        setRelatedBooks(response.blog.related_books)
+      } else {
+        setRelatedBooks([])
+      }
     } catch (err) {
       if (err.status === 404) {
         setError('Blog post not found')
       } else {
         setError('Failed to load blog post. Please try again.')
       }
-      console.error('Error fetching blog:', err)
-    } finally {
       setLoading(false)
     }
   }
@@ -115,7 +128,7 @@ const BlogDetailPage = ({ blog: initialBlog, relatedArticles }) => {
     return content.replace(/<h([23])[^>]*>(.*?)<\/h[23]>/gi, (match, level, text) => {
       const cleanText = text.replace(/<[^>]*>/g, '')
       const id = utils.generateSlug(cleanText)
-      return `<h${level} id="${id}" className="scroll-mt-24">${text}</h${level}>`
+      return `<h${level} id="${id}" class="scroll-mt-24">${text}</h${level}>`
     })
   }
 
@@ -268,10 +281,12 @@ const BlogDetailPage = ({ blog: initialBlog, relatedArticles }) => {
               <img
                 src={blog.featured_image || defaultImage}
                 alt={blog.title}
-                className="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg"
                 onError={(e) => {
-                  e.target.src = defaultImage
+                  if (e.target.src !== defaultImage) {
+                    e.target.src = defaultImage
+                  }
                 }}
+                
               />
               <img
                 src={blog.featured_image_2 || blog.featured_image || defaultImage}
@@ -517,16 +532,6 @@ const BlogDetailPage = ({ blog: initialBlog, relatedArticles }) => {
       <Footer />
     </>
   )
-}
-
-// Use SSR for blog posts to avoid build issues
-export async function getServerSideProps({ params }) {
-  return {
-    props: {
-      blog: null,
-      relatedArticles: []
-    }
-  }
 }
 
 export default BlogDetailPage
